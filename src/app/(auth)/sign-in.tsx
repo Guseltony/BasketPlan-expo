@@ -1,7 +1,14 @@
 import signInOptions, { SignInOptions } from "@/constant/sign-in-options";
 import useSocialAuth from "@/hooks/useSocialAuth";
 import { FontAwesome } from "@expo/vector-icons";
-import { FlatList, Image, Pressable, Text, View } from "react-native";
+import {
+  FlatList,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SignInScreen() {
@@ -55,8 +62,13 @@ export default function SignInScreen() {
       className="flex-1 bg-primary dark:bg-secondary"
       edges={["top"]}
     >
-      {/* decorative elements */}
-      <View className="absolute -left-16 top-12 h-56 w-56 rounded-full bg-primary/80 dark:bg-background/40" />
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={{ flexGrow: 1 }}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* decorative elements */}
+        <View className="absolute -left-16 top-12 h-56 w-56 rounded-full bg-primary/80 dark:bg-background/40" />
       <View className="absolute right-[-74px] top-40 h-72 w-72 rounded-full bg-primary/70 dark:bg-background/35" />
 
       {/* app name and image */}
@@ -98,6 +110,7 @@ export default function SignInScreen() {
             renderItem={renderItem}
             keyExtractor={(item) => item.method}
             onEndReachedThreshold={0.5}
+            scrollEnabled={false}
           />
         </View>
 
@@ -105,6 +118,7 @@ export default function SignInScreen() {
           By continuing, you agree to our Terms and Privacy Policy.
         </Text>
       </View>
+      </ScrollView>
     </SafeAreaView>
   );
   // return <AuthView mode="signInOrUp" />;
