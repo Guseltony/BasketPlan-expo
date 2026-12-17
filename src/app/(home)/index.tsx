@@ -6,7 +6,7 @@ import { Text, View } from "react-native";
 
 const HomeScreen = () => {
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <Text className="text-xl">Welcome</Text>
       <Text className="text-sm">
         The place for you grocery list and planning
